@@ -1,6 +1,6 @@
 import Link from "next/link.js";
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 const MotionLink = motion(Link);
 

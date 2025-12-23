@@ -11,7 +11,7 @@ import {
   SunIcon,
   TwitterIcon,
 } from "./Icons.js";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import useThemeSwitcher from "./hooks/useThemeSwitcher.js";
 import SwitchLanguage from "./SwitchLanguage.js";
 import translation from "@/translation.js";
@@ -108,11 +108,11 @@ const NavBar = () => {
             className="mx-4"
           />
           <CustomLink
-            href="#"
+            href="/projects"
             title={translation[language].projects}
             className="mx-4"
           />
-          <CustomLink href="#" title="Blog" className="mx-4" />
+          <CustomLink href="/blog" title="Blog" className="mx-4" />
           <SwitchLanguage />
         </nav>
 
@@ -196,11 +196,11 @@ const NavBar = () => {
               toggle={handleClick}
             />
             <CustomMobileLink
-              href="#"
+              href="/projects"
               title={translation[language].projects}
               toggle={handleClick}
             />
-            <CustomMobileLink href="#" title="Blog" toggle={handleClick} />
+            <CustomMobileLink href="/blog" title="Blog" toggle={handleClick} />
             <SwitchLanguage className="!ml-0" />
           </nav>
 

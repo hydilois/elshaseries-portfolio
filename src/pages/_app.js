@@ -1,7 +1,7 @@
 import Footer from "@/components/Footer.js";
 import NavBar from "@/components/NavBar.js";
 import "@/styles/globals.css";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "motion/react";
 import { Montserrat } from "next/font/google";
 import Head from "next/head.js";
 import { useRouter } from "next/router.js";

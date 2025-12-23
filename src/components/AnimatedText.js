@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 const quote = {
   initial: {
@@ -33,7 +33,7 @@ const AnimatedText = ({ text, className = "" }) => {
     <div
       className="w-full mx-auto py-2 flex items-center
      justify-center text-center overflow-hidden sm:py-0
-     
+
      "
     >
       <motion.h1
@@ -41,7 +41,8 @@ const AnimatedText = ({ text, className = "" }) => {
          ${className}`}
         variants={quote}
         initial="initial"
-        animate="animate"
+        whileInView="animate"
+        viewport={{ once: true }}
       >
         {text.split(" ").map((word, index) => (
           <motion.span
