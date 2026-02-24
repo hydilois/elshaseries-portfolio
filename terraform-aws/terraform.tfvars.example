@@ -1,0 +1,15 @@
+# ⚠️  Copie ce fichier en terraform.tfvars et remplis tes valeurs
+#     cp terraform.tfvars.example terraform.tfvars
+#
+# ⚠️  Ne commit JAMAIS terraform.tfvars dans git !
+#
+# Pré-requis : configurer AWS CLI avec `aws configure`
+
+ssh_public_key  = "ssh-ed25519 AAAA... ton@email.com"
+github_repo_url = "https://github.com/ton-user/ton-app-nextjs.git"
+project_name    = "nextjs-app"
+app_port        = 3000
+domain_name     = ""           # Laisser vide si pas de domaine, ou "monsite.com"
+aws_region      = "eu-west-3"  # Paris
+environment     = "production"
+instance_type = "t3.micro"

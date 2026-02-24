@@ -1,0 +1,11 @@
+# ⚠️  Copie ce fichier en terraform.tfvars et remplis tes valeurs
+#     cp terraform.tfvars.example terraform.tfvars
+#
+# ⚠️  Ne commit JAMAIS terraform.tfvars dans git !
+
+hcloud_token   = "ton-token-api-hetzner"
+ssh_public_key = "ssh-ed25519 AAAA... ton@email.com"
+server_name    = "nextjs-app"
+location       = "nbg1"       # Nuremberg, comme ton coolify-server
+environment    = "production"
+ssh_key_name = "le-nom-de-ta-clé"  # celui affiché dans Hetzner > Security > SSH Keys
