@@ -4,7 +4,7 @@ import Head from "next/head.js";
 import Image from "next/image.js";
 import React, { useContext, useEffect, useRef } from "react";
 import profilePic from "../../public/images/profile/developer-pic-4.png";
-import { useInView, useMotionValue, useSpring } from "framer-motion";
+import { useInView, useMotionValue, useSpring } from "motion/react";
 import Skills from "@/components/Skills.js";
 import Experience from "@/components/Experience.js";
 import Education from "@/components/Education.js";

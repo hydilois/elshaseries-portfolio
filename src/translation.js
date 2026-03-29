@@ -50,16 +50,25 @@ const translation = {
     education: "Éducation",
 
     // Education
-    type1: `Diplôme d’ingénieur de Travaux en Informatique de Gestion/Analyste Programmeur`,
+    type1: `Diplôme d'ingénieur de Travaux en Informatique de Gestion/Analyste Programmeur`,
     place1: "Ecole Nationale Supérieur Polytechnique De Maroua",
     info1: `Les cours pertinents comprenaient les structures de données et les algorithmes,
     Ingénierie des systèmes informatiques, programmation et architecture logicielle.`,
 
-    type2: `Formation En Ligne Sur L’Art De La Gestion`,
+    type2: `Formation En Ligne Sur L'Art De La Gestion`,
     place2: "Swiss ELearning Institute",
     info2: `Tous les sujets abordés tout au long du cours modulaire sont liés aux défis
      quotidiens de la vie d'un entrepreneur, garantissant que ces concepts et stratégies gagnants s'appliquent immédiatement. Gestion des risques,
      Gestion du personnel, Concepts de gestion stratégique, Gestion financière, Gestion des opérations`,
+
+    // Projects page
+    projects_header: "L'imagination dépasse la connaissance!",
+    visit_project: "Voir le projet",
+    visit: "Voir",
+    featured_project: "Projet Vedette",
+    web_app: "Application Web",
+    mobile_app: "Application Mobile",
+    api_project: "API / Backend",
   },
 
   en: {
@@ -116,15 +125,24 @@ const translation = {
     // Education
     type1: `Bachelor of Engineering Degree in Computer Sciences/Analyst Programmer`,
     place1: "National Advanced School of Engineering of Maroua",
-    info1: `Relevant courses included Data Structures and Algorithms, 
+    info1: `Relevant courses included Data Structures and Algorithms,
     Computer Systems Engineering, Programming and software architecture.`,
 
     type2: `The Art of Management - Winning Concepts and Strategies`,
     place2: `Swiss ELearning Institute`,
-    info2: `All topics covered throughout the modular course are related to 
+    info2: `All topics covered throughout the modular course are related to
     the daily challenges in the life of an entrepreneur,
      ensuring that those winning concepts and strategies immediately apply.
      Risk management, Personnel management, Strategic management concepts, Financial management, Operations management`,
+
+    // Projects page
+    projects_header: "Imagination Trumps Knowledge!",
+    visit_project: "Visit Project",
+    visit: "Visit",
+    featured_project: "Featured Project",
+    web_app: "Web Application",
+    mobile_app: "Mobile Application",
+    api_project: "API / Backend",
   },
 };
 

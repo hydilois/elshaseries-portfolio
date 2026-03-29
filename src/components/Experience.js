@@ -1,5 +1,5 @@
 import React, { useContext, useRef } from "react";
-import { useScroll, motion } from "framer-motion";
+import { useScroll, motion } from "motion/react";
 import LiIcon from "./LiIcon.js";
 import translation from "@/translation.js";
 import { languageContext } from "@/contexts/useLanguageContext.js";

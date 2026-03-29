@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import translation from "@/translation.js";
 import { languageContext } from "@/contexts/useLanguageContext.js";
 

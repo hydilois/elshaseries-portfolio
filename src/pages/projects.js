@@ -4,14 +4,23 @@ import Layout from "@/components/Layout.js";
 import Head from "next/head.js";
 import Image from "next/image.js";
 import Link from "next/link.js";
-import React from "react";
-import project1 from "../../public/images/projects/crypto-screener-cover-image.jpg";
-import { motion } from "framer-motion";
+import React, { useContext } from "react";
+import { motion } from "motion/react";
 import TransitionEffect from "@/components/TransitionEffect.js";
+import { languageContext } from "@/contexts/useLanguageContext.js";
+import translation from "@/translation.js";
+
+// Import project images
+import project1 from "../../public/images/projects/crypto-screener-cover-image.jpg";
+import project2 from "../../public/images/projects/agency-website-cover-image.jpg";
+import project3 from "../../public/images/projects/portfolio-cover-image.jpg";
+import project4 from "../../public/images/projects/fashion-studio-website.jpg";
+import project5 from "../../public/images/projects/nft-collection-website-cover-image.jpg";
+import project6 from "../../public/images/projects/devdreaming.jpg";
 
 const FramerImage = motion(Image);
 
-const FeaturedProject = ({ type, title, summary, img, link, github }) => {
+const FeaturedProject = ({ type, title, summary, img, link, github, visitText }) => {
   return (
     <article
       className="w-full flex items-center justify-between rounded-br-2xl
@@ -20,7 +29,7 @@ const FeaturedProject = ({ type, title, summary, img, link, github }) => {
     "
     >
       <div
-        className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] 
+        className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%]
       rounded-[2.5rem] bg-dark rounded-br-3xl dark:bg-light xs:-right-3 sm:h-[102%] xs:w-full xs:rounded-[1.5rem]"
       />
       <Link
@@ -40,7 +49,7 @@ const FeaturedProject = ({ type, title, summary, img, link, github }) => {
                 50vw"
         />
       </Link>
-      <div className="w-1/2 flex flex-col items-start justify-between pl-6 lg:w-full lg:p-l-0 lg:pt-6">
+      <div className="w-1/2 flex flex-col items-start justify-between pl-6 lg:w-full lg:pl-0 lg:pt-6">
         <span className="text-primary font-medium text-xl dark:text-primaryDark xs:text-base">
           {type}
         </span>
@@ -49,7 +58,7 @@ const FeaturedProject = ({ type, title, summary, img, link, github }) => {
           target="_blank"
           className="hover:underline underline-offset-2"
         >
-          <h2 className="my-2 w-full text-left text-4xl font-bold dark:text-light sm:text-sm">
+          <h2 className="my-2 w-full text-left text-4xl font-bold dark:text-light lg:text-3xl sm:text-2xl">
             {title}
           </h2>
         </Link>
@@ -67,7 +76,7 @@ const FeaturedProject = ({ type, title, summary, img, link, github }) => {
             dark:bg-light dark:text-dark sm:px-4 sm:text-base
             "
           >
-            Visit the project
+            {visitText}
           </Link>
         </div>
       </div>
@@ -75,7 +84,7 @@ const FeaturedProject = ({ type, title, summary, img, link, github }) => {
   );
 };
 
-const Project = ({ title, type, img, link, github }) => {
+const Project = ({ title, type, img, link, github, visitText }) => {
   return (
     <article
       className="w-full flex flex-col items-center justify-center
@@ -121,7 +130,7 @@ const Project = ({ title, type, img, link, github }) => {
             target="_blank"
             className="text-lg font-semibold underline md:text-base"
           >
-            Visit
+            {visitText}
           </Link>
           <Link href={github} target="_blank" className="w-8 md:w-6">
             <GithubIcon />
@@ -132,81 +141,111 @@ const Project = ({ title, type, img, link, github }) => {
   );
 };
 
-const projects = () => {
+const Projects = () => {
+  const { language } = useContext(languageContext);
+  const t = translation[language];
+
   return (
     <>
       <Head>
-        <title>Elsha Series | Projects Page</title>
-        <meta name="description" content="Projects Page" />
+        <title>Elsha Series | Projects</title>
+        <meta name="description" content="Discover my portfolio of web and mobile development projects" />
       </Head>
-      <TransitionEffect/>
+      <TransitionEffect />
       <main className="w-full mb-16 flex flex-col items-center justify-center dark:text-light">
         <Layout className="pt-16">
           <AnimatedText
-            text="Imagination Trumps Knowledge!"
+            text={t.projects_header}
             className="mb-16 lg:!text-7xl sm:!text-6xl xs:!text-4xl"
           />
 
           <div className="grid grid-cols-12 gap-24 gap-y-32 xl:gap-x-16 lg:gap-x-8 md:gap-y-24 sm:gap-x-0">
+            {/* Featured Project 1 */}
             <div className="col-span-12">
               <FeaturedProject
-                title="Crypto Screener Application"
-                summary="A feature-rich Crypto Screener App using React, Tailwind CSS, Context API, React Router and Recharts. 
-              It shows detail regarding almost all the cryptocurrency. You can easily convert the price in your 
-              local currency."
-                link="/"
-                type="Featured Projects"
+                title="E-Commerce Platform"
+                summary="A full-stack e-commerce platform built with Next.js, Node.js, and MongoDB.
+                Features include user authentication, product catalog, shopping cart, payment integration with Stripe,
+                and an admin dashboard for inventory management."
+                link="https://github.com/hydilois"
+                type={t.featured_project}
                 img={project1}
-                github="/"
-              />
-            </div>
-            <div className="col-span-6 sm:col-span-12">
-              <Project
-                title="Crypto Screener Application"
-                link="/"
-                type="Featured Projects"
-                img={project1}
-                github="/"
-              />
-            </div>
-            <div className="col-span-6 sm:col-span-12">
-              <Project
-                title="Crypto Screener Application"
-                link="/"
-                type="Featured Projects"
-                img={project1}
-                github="/"
+                github="https://github.com/hydilois"
+                visitText={t.visit_project}
               />
             </div>
 
+            {/* Project 2 & 3 */}
+            <div className="col-span-6 sm:col-span-12">
+              <Project
+                title="Agency Portfolio Website"
+                link="https://github.com/hydilois"
+                type={t.web_app}
+                img={project2}
+                github="https://github.com/hydilois"
+                visitText={t.visit}
+              />
+            </div>
+            <div className="col-span-6 sm:col-span-12">
+              <Project
+                title="Developer Portfolio"
+                link="https://github.com/hydilois"
+                type={t.web_app}
+                img={project3}
+                github="https://github.com/hydilois"
+                visitText={t.visit}
+              />
+            </div>
+
+            {/* Featured Project 2 */}
             <div className="col-span-12">
               <FeaturedProject
-                title="Crypto Screener Application"
-                summary="A feature-rich Crypto Screener App using React, Tailwind CSS, Context API, React Router and Recharts. 
-              It shows detail regarding almost all the cryptocurrency. You can easily convert the price in your 
-              local currency."
-                link="/"
-                type="Featured Projects"
-                img={project1}
-                github="/"
+                title="Mobile Banking App"
+                summary="A React Native mobile application for banking services.
+                Includes features like account management, fund transfers, bill payments,
+                transaction history, and biometric authentication for enhanced security."
+                link="https://github.com/hydilois"
+                type={t.mobile_app}
+                img={project4}
+                github="https://github.com/hydilois"
+                visitText={t.visit_project}
+              />
+            </div>
+
+            {/* Project 4 & 5 */}
+            <div className="col-span-6 sm:col-span-12">
+              <Project
+                title="NFT Marketplace"
+                link="https://github.com/hydilois"
+                type={t.web_app}
+                img={project5}
+                github="https://github.com/hydilois"
+                visitText={t.visit}
               />
             </div>
             <div className="col-span-6 sm:col-span-12">
               <Project
-                title="Crypto Screener Application"
-                link="/"
-                type="Featured Projects"
-                img={project1}
-                github="/"
+                title="REST API Service"
+                link="https://github.com/hydilois"
+                type={t.api_project}
+                img={project6}
+                github="https://github.com/hydilois"
+                visitText={t.visit}
               />
             </div>
-            <div className="col-span-6 sm:col-span-12">
-              <Project
-                title="Crypto Screener Application"
-                link="/"
-                type="Featured Projects"
-                img={project1}
-                github="/"
+
+            {/* Featured Project 3 */}
+            <div className="col-span-12">
+              <FeaturedProject
+                title="Task Management System"
+                summary="A comprehensive project management tool built with React and Firebase.
+                Features include real-time collaboration, task assignments, progress tracking,
+                file sharing, and integrated chat functionality for team communication."
+                link="https://github.com/hydilois"
+                type={t.featured_project}
+                img={project3}
+                github="https://github.com/hydilois"
+                visitText={t.visit_project}
               />
             </div>
           </div>
@@ -216,4 +255,4 @@ const projects = () => {
   );
 };
 
-export default projects;
+export default Projects;

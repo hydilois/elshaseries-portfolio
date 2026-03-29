@@ -10,7 +10,7 @@ import article3 from "../../public/images/articles/create modal component in rea
 import article4 from "../../public/images/articles/What is higher order component in React.jpg";
 import article5 from "../../public/images/articles/What is Redux with easy explanation.png";
 import article6 from "../../public/images/articles/smooth scrolling in reactjs.png";
-import { motion, useMotionValue } from "framer-motion";
+import { motion, useMotionValue } from "motion/react";
 import TransitionEffect from "@/components/TransitionEffect.js";
 
 const FramerImage = motion(Image);
